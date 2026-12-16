@@ -75,7 +75,14 @@ then
     # Create IPA File
     echo -e '\033[1m\033[32mCreating the IPA file...\033[0m'
     rm -f packages/SCInsta-sideloaded.ipa
-    cyan -i "packages/${ipaFile}" -o packages/SCInsta-sideloaded.ipa -f $SCINSTAPATH $FLEXPATH -c $COMPRESSION -m 15.0 -du
+    cyan -i "packages/${ipaFile}" \
+    -o packages/SCInsta-sideloaded.ipa \
+    -f $SCINSTAPATH $FLEXPATH \
+    -c $COMPRESSION \
+    -m 15.0 \
+    -b "${SCINSTA_BUNDLE_ID:-com.dhruv.scinsta}" \
+    -n "SCInsta" \
+    -du
     
     # Patch IPA for sideloading
     ipapatch --input "packages/SCInsta-sideloaded.ipa" --inplace --noconfirm
