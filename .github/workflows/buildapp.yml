@@ -124,8 +124,9 @@ jobs:
                 ./build.sh sideload
                 ls -la packages
                 
-              env:
+            env:
                 THEOS: ${{ github.workspace }}/theos
+                SCINSTA_BUNDLE_ID: ${{ inputs.bundle_id }}
 
             - name: Rename IPA to include version info
               run: |
