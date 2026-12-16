@@ -8,6 +8,11 @@ name: Build and Package SCInsta
 on:
     workflow_dispatch:
         inputs:
+            bundle_id:
+                description: "Custom application bundle identifier"
+                default: "com.dhruv.scinsta"
+                required: true
+                type: string
             decrypted_instagram_url:
                 description: "The direct URL to the decrypted Instagram IPA"
                 default: ""
